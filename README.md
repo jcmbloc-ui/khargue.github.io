@@ -1,8 +1,10 @@
 # KHARGUE
 
-La vitrine publique est publiée avec GitHub Pages à partir de [`KHARGUE/public-site/`](./KHARGUE/public-site/). Le workflow ne déploie que ces fichiers et le logo public.
+La vitrine publique est publiée avec GitHub Pages à partir de [`KHARGUE/public-site/`](./KHARGUE/public-site/), vers laquelle la page d’accueil racine redirige. Le workflow produit un artefact limité à cette vitrine.
 
 La vitrine présente KHARGUE et ses services. Elle ne collecte pas de contributions et n'inclut ni espace d'administration ni backend. Les paiements et fonctions de compte nécessitent un hébergement serveur distinct.
+
+Avec la source GitHub Pages réglée sur `main` / racine, les autres fichiers suivis du dépôt peuvent aussi être servis publiquement. Pour isoler la publication à la vitrine, choisir `GitHub Actions` comme source dans Settings → Pages.
 
 ## Démarrer le site avec le backend
 
