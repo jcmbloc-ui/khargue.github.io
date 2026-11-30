@@ -1,0 +1,43 @@
+name: Deploy KHARGUE vitrine
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "KHARGUE/public-site/**"
+      - "KHARGUE/assets/logos/khargue-network.svg"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Prepare public site
+        run: |
+          mkdir -p _site/assets
+          cp -R KHARGUE/public-site/. _site/
+          cp KHARGUE/assets/logos/khargue-network.svg _site/assets/logo.svg
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

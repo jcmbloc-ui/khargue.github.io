@@ -1,5 +1,9 @@
 # KHARGUE
 
+La vitrine publique est publiée avec GitHub Pages à partir de [`KHARGUE/public-site/`](./KHARGUE/public-site/). Le workflow ne déploie que ces fichiers et le logo public.
+
+La vitrine présente KHARGUE et ses services. Elle ne collecte pas de contributions et n'inclut ni espace d'administration ni backend. Les paiements et fonctions de compte nécessitent un hébergement serveur distinct.
+
 ## Démarrer le site avec le backend
 
 Node.js 18 ou supérieur est requis.
